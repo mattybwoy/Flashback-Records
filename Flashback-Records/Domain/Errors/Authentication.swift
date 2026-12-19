@@ -6,6 +6,8 @@
 //
 
 enum AuthenticationError: Error {
-    case invalidCredentials
-    case userNotFound
+    case cancelled
+    case network
+    case unauthorized
+    case keychainFailure
 }

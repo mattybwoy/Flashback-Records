@@ -14,6 +14,6 @@ struct LogInUseCase: LogInUseCaseProtocol {
     func login(email: String, password: String) async throws -> Result<User, AuthenticationError> {
         // try await authenticationService.login(username: username, password: password)
         // return User(id: .init(), token: "123")
-        return .failure(.invalidCredentials)
+        return .failure(.unauthorized)
     }
 }
