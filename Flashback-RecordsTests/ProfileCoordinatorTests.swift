@@ -31,8 +31,9 @@ final class ProfileCoordinatorTests: XCTestCase {
         window = UIWindow()
         window.rootViewController = navigationController
         window.makeKeyAndVisible()
+        let dependencyContainer = ProfileDependencyContainer()
         let navigator = BasicNavigator(navigationController: navigationController)
-        let coordinator = ProfileCoordinator(navigator: navigator, factory: DependencyContainer())
+        let coordinator = ProfileCoordinator(navigator: navigator, factory: dependencyContainer)
         return (coordinator, navigationController)
     }
 

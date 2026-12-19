@@ -7,12 +7,43 @@
 @testable import Flashback_Records
 
 final class AuthenticationMock: AuthenticationRepository {
-    func signUp(username: String, email: String, password: String) async throws -> Flashback_Records.User? {
-        return User(id: .init(), token: "999", email: email, username: username)
+
+    // MARK: - Stubbed results
+
+    /// User returned by `signin()` when `signinError` is nil
+    var signinResult: User?
+    /// User returned by `restoreUser()` when `restoreUserError` is nil
+    var restoreUserResult: User?
+    var signinError: Error?
+    var restoreUserError: Error?
+
+    // MARK: - Call tracking
+
+    private(set) var signinCallCount = 0
+    private(set) var restoreUserCallCount = 0
+    private(set) var signoutCallCount = 0
+
+    // MARK: - AuthenticationRepository
+
+    func signin() async throws -> User? {
+        signinCallCount += 1
+        if let signinError {
+            throw signinError
+        }
+        return signinResult
     }
-    
-    func login(email: String, password: String) async throws -> Flashback_Records.User? {
-        return User(id: .init(), token: "999", email: email, username: "John")
+
+    func restoreUser() async throws -> User? {
+        restoreUserCallCount += 1
+        if let restoreUserError {
+            throw restoreUserError
+        }
+        return restoreUserResult
     }
-    
+
+    func signout() {
+        signoutCallCount += 1
+        // Signing out clears any restorable session
+        restoreUserResult = nil
+    }
 }

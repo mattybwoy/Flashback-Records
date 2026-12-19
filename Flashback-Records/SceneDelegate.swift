@@ -7,6 +7,7 @@
 
 import UIKit
 import NavigateCoordinator
+import OAuthSwift
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -20,12 +21,21 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         let window = UIWindow(windowScene: windowScene)
         
-        let dependencyContainer = DependencyContainer()
+        let dependencyContainer = DependencyContainer.shared
         let navigator = PrimaryNavigator(window: window)
         let coordinator = SplashCoordinator(navigator: navigator, factory: dependencyContainer)
         coordinator.start(transition: .push(animated: true), onDismissed: nil)
     }
 
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+            guard let url = URLContexts.first?.url else {
+                return
+            }
+            if url.host == "oauth-callback" {
+                OAuthSwift.handle(url: url)
+            }
+    }
+    
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
         // This occurs shortly after the scene enters the background, or when its session is discarded.

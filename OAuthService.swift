@@ -8,8 +8,21 @@
 import Foundation
 import OAuthSwift
 
+protocol OAuthService {
+    func authorize() async throws -> OAuthCredentials
+    func makeAuthenticatedRequest(
+        url: URL,
+        method: OAuthSwiftHTTPRequest.Method,
+        credentials: OAuthCredentials,
+        parameters: [String: Any],
+        headers: [String: String]
+    ) async throws -> Data
+    func getConfiguredClient(credentials: OAuthCredentials) -> OAuth1Swift
+    func handleCallback(url: URL)
+}
+
 /// Service for handling Discogs OAuth 1.0a authentication
-final class OAuthService {
+final class OAuthClient: OAuthService {
     
     // MARK: - Properties
     

@@ -6,19 +6,46 @@
 //
 
 import SwiftUI
+import OAuthSwift
 
 class MockAccountCreationScreenNavigationDelegate: AccountCreationScreenNavigationDelegate {
     func returnToProfileScreen() {}
     func navigateToLoginScreen() {}
 }
 
+class MockOAuthService: OAuthService {
+    func authorize() async throws -> OAuthCredentials {
+        OAuthCredentials(
+            consumerKey: "mock-consumer-key",
+            consumerSecret: "mock-consumer-secret",
+            oauthToken: "mock-token",
+            oauthTokenSecret: "mock-token-secret"
+        )
+    }
+    
+    func makeAuthenticatedRequest(
+        url: URL,
+        method: OAuthSwiftHTTPRequest.Method,
+        credentials: OAuthCredentials,
+        parameters: [String: Any],
+        headers: [String: String]
+    ) async throws -> Data {
+        Data()
+    }
+    
+    func getConfiguredClient(credentials: OAuthCredentials) -> OAuth1Swift {
+        OAuth1Swift(
+            consumerKey: credentials.consumerKey,
+            consumerSecret: credentials.consumerSecret
+        )
+    }
+    
+    func handleCallback(url: URL) {}
+}
+
 struct AccountCreationView: View {
     var viewModel: AccountCreationViewModel
-    @State var name: String = ""
-    @State var emailAddress: String = ""
-    @State var password: String = ""
-    @State private var alertIsPresented: Bool = false
-
+    
     var body: some View {
         HStack {
             Button {
@@ -56,81 +83,12 @@ struct AccountCreationView: View {
         
         VStack(spacing: 16) {
             HStack {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Name")
-                        .font(.appBody)
-                        .padding(.horizontal, 16)
-                    TextField("", text: $name)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.black))
-                        .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 2)
-                        .padding(.horizontal, 16)
-                }
-            }
-            HStack {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Email Address")
-                        .font(.appBody)
-                        .padding(.horizontal, 16)
-                    TextField("", text: $emailAddress)
-                        .keyboardType(.emailAddress)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.black))
-                        .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 2)
-                        .padding(.horizontal, 16)
-                }
-            }
-            HStack {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Password")
-                        .font(.appBody)
-                        .padding(.horizontal, 16)
-                    SecureField("", text: $password)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.black))
-                        .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 2)
-                        .padding(.horizontal, 16)
-                }
-            }
-            
-            Text("By creating an account, you agree to our Terms of Service and Privacy Policy.")
-                .font(.appSubtitle)
-                .padding(.vertical, 16)
-            
-            Button {
-                if name.isEmpty || emailAddress.isEmpty || password.isEmpty {
-                    alertIsPresented.toggle()
-                }
-                Task {
-                    do {
-                        try await viewModel.signUp(username: $name.wrappedValue, email: $emailAddress.wrappedValue, password: $password.wrappedValue)
-                    } catch {
-                        alertIsPresented = true
-                    }
-                }
-            } label: {
-                Text("Create Account")
-                    .font(.appBody)
-                    .foregroundStyle(Color.white)
             }
             .padding(16)
-            .background(Color.black)
-            .cornerRadius(4)
-            .alert("Error", isPresented: $alertIsPresented) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                if name.isEmpty || emailAddress.isEmpty || password.isEmpty {
-                    Text("Please fill in all required fields")
-                }
-            }
+            
+            Spacer()
+            Spacer()
         }
-        .padding(16)
-        
-        Spacer()
-        Spacer()
     }
 }
 
@@ -138,7 +96,7 @@ struct AccountCreationView: View {
     AccountCreationView(
         viewModel: AccountCreationViewModel(
             navigationDelegate: MockAccountCreationScreenNavigationDelegate(),
-            signUpUseCase: SignUpUseCase(authenticationService: MockAuthenticationRepository())
+            oauthService: MockOAuthService()
         )
     )
 }

@@ -13,14 +13,14 @@ final class AuthenticationRepositoryImpl: AuthenticationRepository {
         self.apiClient = apiClient
     }
     
-    func login(email username: String, password: String) async throws -> User? {
-        print("logged in")
-        return nil
+    func signin() async throws -> User? {
+        nil
     }
     
-    func signUp(username: String, email: String, password: String) async throws -> User? {
-        print("signed up")
-        return nil
+    func restoreUser() async throws -> User? {
+        nil
     }
     
+    func signout() {
+    }
 }

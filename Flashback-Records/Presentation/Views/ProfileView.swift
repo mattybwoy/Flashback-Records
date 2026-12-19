@@ -8,8 +8,16 @@
 import SwiftUI
 
 class MockAuthenticationRepository: AuthenticationRepository {
-    func login(email username: String, password: String) async throws -> User? { nil }
-    func signUp(username: String, email: String, password: String) async throws -> User? { nil }
+    func signin() async throws -> User? {
+        nil
+    }
+    
+    func restoreUser() async throws -> User? {
+        nil
+    }
+    
+    func signout() {
+    }
 }
 
 class MockProfileScreenNavigationDelegate: ProfileScreenNavigationDelegate {

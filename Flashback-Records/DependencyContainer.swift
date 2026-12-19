@@ -14,7 +14,7 @@ final class DependencyContainer {
     // MARK: - Services
     
     lazy var oauthService: OAuthService = {
-        return OAuthService(
+        return OAuthClient(
             consumerKey: DiscogsConfig.consumerKey,
             consumerSecret: DiscogsConfig.consumerSecret,
             callbackURL: DiscogsConfig.callbackURL

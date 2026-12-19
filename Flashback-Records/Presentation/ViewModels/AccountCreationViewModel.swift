@@ -17,34 +17,33 @@ final class AccountCreationViewModel: ObservableObject {
     
     @Published var userState: UserState = .notLoggedIn
     let navigationDelegate: AccountCreationScreenNavigationDelegate
-    
-    private let signUpUseCase: SignUpUseCase
+    let oauthService: OAuthService
     
     init(
         navigationDelegate: AccountCreationScreenNavigationDelegate,
-        signUpUseCase: SignUpUseCase
+        oauthService: OAuthService
     ) {
         self.navigationDelegate = navigationDelegate
-        self.signUpUseCase = signUpUseCase
+        self.oauthService = oauthService
         userState = .notLoggedIn
     }
     
-    func signUp(username: String, email: String, password: String) async throws -> User? {
+    func signUp() async throws -> Void {
         userState = .loading
-        do {
-            let result = try await signUpUseCase.signUp(username: username, email: email, password: password)
-            switch result {
-            case .success(let user):
-                userState = .loggedIn(user)
-                return user
-            case .failure(let error):
-                print(error.localizedDescription)
-                throw error
-            }
-        } catch {
-            userState = .error(error)
-            throw error
-        }
+//        do {
+//            let result = try await oauthService.authorize()
+//            switch result {
+//            case .success(let user):
+//                userState = .loggedIn(user)
+//                return user
+//            case .failure(let error):
+//                print(error.localizedDescription)
+//                throw error
+//            }
+//        } catch {
+//            userState = .error(error)
+//            throw error
+//        }
     }
     
     func didTappedBack() {

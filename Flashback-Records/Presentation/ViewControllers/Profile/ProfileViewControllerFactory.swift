@@ -49,10 +49,8 @@ extension ProfileDependencyContainer: AccountCreationViewControllerFactory {
     func makeAccountCreationViewController(
         navigationDelegate: AccountCreationScreenNavigationDelegate,
         onDismissed: (() -> Void)?) -> AccountCreationViewController<AccountCreationView> {
-        let signUpUseCase = SignUpUseCase(authenticationService: authenticationService)
         let accountCreationViewModel = AccountCreationViewModel(
-            navigationDelegate: navigationDelegate,
-            signUpUseCase: signUpUseCase)
+            navigationDelegate: navigationDelegate, oauthService: OAuthClient(consumerKey: "", consumerSecret: ""))
         let accountCreationView = AccountCreationView(viewModel: accountCreationViewModel)
         let accountCreationViewController = AccountCreationViewController(view: accountCreationView)
         accountCreationViewController.onDismissed = onDismissed
