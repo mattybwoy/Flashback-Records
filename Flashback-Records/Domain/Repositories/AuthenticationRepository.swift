@@ -6,7 +6,7 @@
 //
 
 protocol AuthenticationRepository {
-    func signin() async throws -> User?
+    func signin() async throws -> User
     func restoreUser() async throws -> User?
     func signout()
 }

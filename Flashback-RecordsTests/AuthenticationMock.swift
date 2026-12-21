@@ -25,10 +25,14 @@ final class AuthenticationMock: AuthenticationRepository {
 
     // MARK: - AuthenticationRepository
 
-    func signin() async throws -> User? {
+    func signin() async throws -> User {
         signinCallCount += 1
         if let signinError {
             throw signinError
+        }
+        
+        guard let signinResult else {
+            throw AuthenticationError.unauthorized
         }
         return signinResult
     }

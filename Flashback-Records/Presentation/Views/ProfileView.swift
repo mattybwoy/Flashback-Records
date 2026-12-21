@@ -8,8 +8,8 @@
 import SwiftUI
 
 class MockAuthenticationRepository: AuthenticationRepository {
-    func signin() async throws -> User? {
-        nil
+    func signin() async throws -> User {
+        .init(id: 1, username: "Tom")
     }
     
     func restoreUser() async throws -> User? {
@@ -136,7 +136,7 @@ struct ProfileView: View {
     ProfileView(
         viewModel: ProfileViewModel(
             navigationDelegate: MockProfileScreenNavigationDelegate(),
-            loginUseCase: .init(authenticationService: MockAuthenticationRepository()),
+            signinUseCase: .init(authenticationRepository: MockAuthenticationRepository()),
             subscribeNewsletterUseCase: SubscribeNewsletterUseCase(
                 authenticationService: MockAuthenticationRepository())
         )

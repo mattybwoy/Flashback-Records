@@ -18,32 +18,26 @@ final class AccountLoginViewModel: ObservableObject {
     @Published var userState: UserState = .notLoggedIn
     let navigationDelegate: AccountLoginScreenNavigationDelegate
     
-    private let loginUseCase: LogInUseCase
+    private let signinUseCase: SignInUseCase
     
     init(
         navigationDelegate: AccountLoginScreenNavigationDelegate,
-        loginUseCase: LogInUseCase
+        signinUseCase: SignInUseCase
     ) {
         self.navigationDelegate = navigationDelegate
-        self.loginUseCase = loginUseCase
+        self.signinUseCase = signinUseCase
         userState = .notLoggedIn
     }
     
-    func login(email: String, password: String) async throws -> User? {
+    func login() async {
         userState = .loading
         do {
-            let result = try await loginUseCase.login(email: email, password: password)
-            switch result {
-            case .success(let user):
-                userState = .loggedIn(user)
-                return user
-            case .failure(let error):
-                print(error.localizedDescription)
-                throw error
-            }
+            let user = try await signinUseCase.login()
+            userState = .loggedIn(user)
+        } catch AuthenticationError.cancelled {
+            userState = .notLoggedIn
         } catch {
             userState = .error(error)
-            throw error
         }
     }
     

@@ -13,8 +13,8 @@ final class AuthenticationRepositoryImpl: AuthenticationRepository {
         self.apiClient = apiClient
     }
     
-    func signin() async throws -> User? {
-        nil
+    func signin() async throws -> User {
+        throw AuthenticationError.unauthorized
     }
     
     func restoreUser() async throws -> User? {

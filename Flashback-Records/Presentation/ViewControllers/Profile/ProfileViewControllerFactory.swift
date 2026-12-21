@@ -31,11 +31,11 @@ extension ProfileDependencyContainer: ProfileViewControllerFactory {
     func makeProfileViewController(
         navigationDelegate: ProfileScreenNavigationDelegate,
         onDismissed: (() -> Void)?) -> ProfileViewController<ProfileView> {
-        let loginUseCase = LogInUseCase(authenticationService: authenticationService)
+        let signinUseCase = SignInUseCase(authenticationRepository: authenticationService)
         let newsLetterUseCase = SubscribeNewsletterUseCase(authenticationService: authenticationService)
         let profileViewModel = ProfileViewModel(
             navigationDelegate: navigationDelegate,
-            loginUseCase: loginUseCase,
+            signinUseCase: signinUseCase,
             subscribeNewsletterUseCase: newsLetterUseCase)
         let profileView = ProfileView(viewModel: profileViewModel)
         let profileViewController = ProfileViewController(view: profileView)
@@ -63,10 +63,10 @@ extension ProfileDependencyContainer: AccountLoginViewControllerFactory {
     func makeAccountLoginViewController(
         navigationDelegate: AccountLoginScreenNavigationDelegate,
         onDismissed: (() -> Void)?) -> AccountLoginViewController<AccountLoginView> {
-        let logInUseCase = LogInUseCase(authenticationService: authenticationService)
+        let signinUseCase = SignInUseCase(authenticationRepository: authenticationService)
         let accountLoginViewModel = AccountLoginViewModel(
             navigationDelegate: navigationDelegate,
-            loginUseCase: logInUseCase)
+            signinUseCase: signinUseCase)
         let accountLoginView = AccountLoginView(viewModel: accountLoginViewModel)
         let accountLoginViewController = AccountLoginViewController(view: accountLoginView)
         accountLoginViewController.onDismissed = onDismissed

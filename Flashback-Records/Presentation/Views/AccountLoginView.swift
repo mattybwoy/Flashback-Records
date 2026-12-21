@@ -95,11 +95,7 @@ struct AccountLoginView: View {
                 alertIsPresented.toggle()
             }
             Task {
-                do {
-                    try await viewModel.login(email: $emailAddress.wrappedValue, password: $password.wrappedValue)
-                } catch {
-                    alertIsPresented = true
-                }
+                await viewModel.login()
             }
         } label: {
             Text("Log in")
@@ -125,7 +121,7 @@ struct AccountLoginView: View {
     AccountLoginView(
         viewModel: AccountLoginViewModel(
             navigationDelegate: MockAccountLoginScreenNavigationDelegate(),
-            loginUseCase: LogInUseCase(authenticationService: MockAuthenticationRepository())
+            signinUseCase: SignInUseCase(authenticationRepository: MockAuthenticationRepository())
         )
     )
 }

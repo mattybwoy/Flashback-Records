@@ -17,16 +17,16 @@ final class ProfileViewModel: ObservableObject {
     @Published var userState: UserState = .notLoggedIn
     let navigationDelegate: ProfileScreenNavigationDelegate
     
-    private let loginUseCase: LogInUseCase
+    private let signinUseCase: SignInUseCase
     private let subscribeNewsletterUseCase: SubscribeNewsletterUseCase
     
     init(
         navigationDelegate: ProfileScreenNavigationDelegate,
-        loginUseCase: LogInUseCase,
+        signinUseCase: SignInUseCase,
         subscribeNewsletterUseCase: SubscribeNewsletterUseCase
     ) {
         self.navigationDelegate = navigationDelegate
-        self.loginUseCase = loginUseCase
+        self.signinUseCase = signinUseCase
         self.subscribeNewsletterUseCase = subscribeNewsletterUseCase
         userState = .notLoggedIn
     }
