@@ -39,4 +39,24 @@ final class DiscogsAPIClient {
             throw NetworkError.decodingError
         }
     }
+    
+    func fetchIdentity(credentials: OAuthCredentials) async throws -> DiscogsIdentity {
+        guard let url = URL(string: "\(baseURL)/oauth/identity") else {
+            throw NetworkError.invalidData
+        }
+        
+        let data = try await oauthService.makeAuthenticatedRequest(
+            url: url,
+            method: .GET,
+            credentials: credentials,
+            parameters: [:],
+            headers: ["User-Agent": userAgent]
+        )
+        
+        do {
+            return try JSONDecoder().decode(DiscogsIdentity.self, from: data)
+        } catch {
+            throw NetworkError.decodingError
+        }
+    }
 }

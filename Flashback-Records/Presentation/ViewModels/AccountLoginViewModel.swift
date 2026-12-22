@@ -16,6 +16,7 @@ protocol AccountLoginScreenNavigationDelegate: AnyObject {
 final class AccountLoginViewModel: ObservableObject {
     
     @Published var userState: UserState = .notLoggedIn
+    
     let navigationDelegate: AccountLoginScreenNavigationDelegate
     
     private let signinUseCase: SignInUseCase
