@@ -14,6 +14,7 @@ class MockAccountCreationScreenNavigationDelegate: AccountCreationScreenNavigati
 }
 
 class MockOAuthService: OAuthService {
+    
     func authorize() async throws -> OAuthCredentials {
         OAuthCredentials(
             consumerKey: "mock-consumer-key",
@@ -41,6 +42,10 @@ class MockOAuthService: OAuthService {
     }
     
     func handleCallback(url: URL) {}
+    
+    func appDidBecomeActive() {}
+    
+    func appDidEnterBackground() {}
 }
 
 struct AccountCreationView: View {

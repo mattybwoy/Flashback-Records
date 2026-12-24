@@ -19,6 +19,8 @@ protocol OAuthService {
     ) async throws -> Data
     func getConfiguredClient(credentials: OAuthCredentials) -> OAuth1Swift
     func handleCallback(url: URL)
+    func appDidBecomeActive()
+    func appDidEnterBackground()
 }
 
 /// Service for handling Discogs OAuth 1.0a authentication
@@ -29,6 +31,9 @@ final class OAuthClient: OAuthService {
     private let consumerKey: String
     private let consumerSecret: String
     private let callbackURL: String
+    private var didReceiveCallback = false
+    private var continuation: CheckedContinuation<OAuthCredentials, Error>?
+    private var didLeaveApp = false
     
     private var oauthSwift: OAuth1Swift?
     
@@ -50,9 +55,15 @@ final class OAuthClient: OAuthService {
     
     /// Starts the OAuth authorization flow
     /// - Returns: OAuth credentials containing access token and token secret
+    @MainActor
     func authorize() async throws -> OAuthCredentials {
+        finish(.failure(AuthenticationError.cancelled))
+        didLeaveApp = false
+        didReceiveCallback = false
+        
         return try await withCheckedThrowingContinuation { continuation in
-            // Initialize OAuth1Swift with Discogs endpoints
+            self.continuation = continuation
+
             let oauthSwift = OAuth1Swift(
                 consumerKey: consumerKey,
                 consumerSecret: consumerSecret,
@@ -73,10 +84,14 @@ final class OAuthClient: OAuthService {
                         oauthToken: credential.oauthToken,
                         oauthTokenSecret: credential.oauthTokenSecret
                     )
-                    continuation.resume(returning: oauthCredentials)
+                    DispatchQueue.main.async {
+                        self.finish(.success(oauthCredentials))
+                    }
                     
                 case .failure(let error):
-                    continuation.resume(throwing: error)
+                    DispatchQueue.main.async {
+                        self.finish(.failure(error))
+                    }
                 }
             }
         }
@@ -146,7 +161,23 @@ final class OAuthClient: OAuthService {
     /// Handle OAuth callback URL
     /// - Parameter url: The callback URL received from the OAuth provider
     func handleCallback(url: URL) {
+        didReceiveCallback = true
         OAuth1Swift.handle(url: url)
+    }
+    
+    func appDidBecomeActive() {
+        guard continuation != nil, didLeaveApp, !didReceiveCallback else { return }
+            oauthSwift?.cancel()
+            finish(.failure(AuthenticationError.cancelled))
+    }
+    
+    func appDidEnterBackground() {
+        didLeaveApp = true
+    }
+    
+    private func finish(_ result: Result<OAuthCredentials, Error>) {
+        continuation?.resume(with: result)
+        continuation = nil
     }
 }
 
