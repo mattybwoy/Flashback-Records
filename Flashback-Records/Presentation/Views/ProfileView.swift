@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import OAuthSwift
 
 class MockAuthenticationRepository: AuthenticationRepository {
     func signin() async throws -> User {
@@ -26,13 +27,17 @@ class MockProfileScreenNavigationDelegate: ProfileScreenNavigationDelegate {
 }
 
 struct ProfileView: View {
-
+    
     @State private var email: String = ""
     @State private var subscribeAlertIsPresented: Bool = false
-
+    
     var viewModel: ProfileViewModel
     
     var body: some View {
+#if DEBUG
+        OAuthDebugButton()
+#endif
+        
         Image("Flashback Records LogoBlackBG")
             .resizable()
             .frame(width: 180, height: 100)
@@ -75,7 +80,7 @@ struct ProfileView: View {
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
                 .lineLimit(nil)
-
+            
             TextField("Email", text: $email)
                 .font(.appBody)
                 .padding(.horizontal, 36)
@@ -131,6 +136,31 @@ struct ProfileView: View {
         }
     }
 }
+
+#if DEBUG
+struct OAuthDebugButton: View {
+    @State private var status = "Not started"
+    
+    var body: some View {
+        VStack {
+            Button("Test Discogs login") {
+                Task {
+                    status = "Waiting..."
+                    do {
+                        _ = try await DependencyContainer.shared.oauthService.authorize()
+                        status = "Success"
+                    } catch AuthenticationError.cancelled {
+                        status = "Cancelled"
+                    } catch {
+                        status = "Failed: \(error.localizedDescription)"
+                    }
+                }
+            }
+            Text(status)
+        }
+    }
+}
+#endif
 
  #Preview {
     ProfileView(

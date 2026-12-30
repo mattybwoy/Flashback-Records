@@ -50,7 +50,7 @@ extension ProfileDependencyContainer: AccountCreationViewControllerFactory {
         navigationDelegate: AccountCreationScreenNavigationDelegate,
         onDismissed: (() -> Void)?) -> AccountCreationViewController<AccountCreationView> {
         let accountCreationViewModel = AccountCreationViewModel(
-            navigationDelegate: navigationDelegate, oauthService: OAuthClient(consumerKey: "", consumerSecret: ""))
+            navigationDelegate: navigationDelegate, oauthService: DependencyContainer.shared.oauthService)
         let accountCreationView = AccountCreationView(viewModel: accountCreationViewModel)
         let accountCreationViewController = AccountCreationViewController(view: accountCreationView)
         accountCreationViewController.onDismissed = onDismissed

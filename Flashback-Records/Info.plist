@@ -15,6 +15,10 @@
 			</array>
 		</dict>
 	</array>
+    <key>DISCOGS_CONSUMER_KEY</key>
+    <string>$(DISCOGS_CONSUMER_KEY)</string>
+    <key>DISCOGS_CONSUMER_SECRET</key>
+    <string>$(DISCOGS_CONSUMER_SECRET)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Jost.ttf</string>

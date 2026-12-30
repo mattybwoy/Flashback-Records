@@ -413,6 +413,8 @@
 		};
 		0A8048C02D7372A100264228 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 0A8048932D7372A000264228 /* Flashback-Records */;
+			baseConfigurationReferenceRelativePath = Data/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -478,6 +480,8 @@
 		};
 		0A8048C12D7372A100264228 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 0A8048932D7372A000264228 /* Flashback-Records */;
+			baseConfigurationReferenceRelativePath = Data/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
